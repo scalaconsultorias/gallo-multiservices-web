@@ -7,7 +7,7 @@
 <title>Gallo Multiservices</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f2f4f3;--card:#fff;--fg:#14201c;--muted:#5b6964;--line:#e1e6e4;
@@ -329,6 +329,46 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
 .wafloat svg{width:24px;height:24px}
 @media(max-width:600px){.wafloat span{display:none}.wafloat{padding:15px}}
 .mnav{display:none}
+/* ---- banners estilo anuncio ---- */
+.slide.bn{display:block;background:#06322d}
+.slide.bn .bg{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover}
+.slide.bn::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#06322d 0%,#06322d 38%,rgba(6,50,45,.75) 52%,rgba(6,50,45,0) 75%)}
+.slide.bn .txt{position:relative;z-index:3;max-width:56%;padding:34px 40px 62px;gap:6px;height:100%}
+.script{font-family:"Dancing Script",cursive;font-weight:700;color:#f6c344;font-size:34px;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.big{font-family:Montserrat,Figtree,sans-serif;font-weight:900;font-size:60px!important;line-height:.92!important;letter-spacing:-1.5px!important;color:#fff;text-transform:uppercase;margin:4px 0 0!important}
+.sub{font-family:Montserrat,Figtree,sans-serif;font-weight:800;font-size:28px;color:var(--lima);letter-spacing:-.3px;line-height:1.05}
+.slide.bn p{font-size:15.5px;margin:8px 0 4px!important;max-width:380px;opacity:.92}
+.pr{display:flex;align-items:flex-end;gap:8px;color:#fff;font-family:Montserrat,Figtree,sans-serif;position:relative;padding-top:14px;margin:2px 0 6px}
+.pr .from{position:absolute;top:0;left:0;font-size:12.5px;font-weight:800;letter-spacing:3px;color:#f6c344}
+.pr .num{font-size:58px;font-weight:900;letter-spacing:-2px;line-height:.9}
+.pr .num sup{font-size:26px;vertical-align:24px;margin-right:2px}
+.pr .num small{font-size:26px;letter-spacing:-.5px}
+.pr .unit{font-size:13.5px;font-weight:700;line-height:1.15;padding-bottom:4px;opacity:.95}
+.cta{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;background:linear-gradient(180deg,#ff8a1f,#ea6400);color:#fff;font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(234,100,0,.45);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta.sm{font-size:13.5px;padding:9px 16px;margin-top:8px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:34px;z-index:2;background:linear-gradient(90deg,#f39314,#a6c832 50%,#11a193);clip-path:ellipse(70% 100% at 50% 100%);height:40px}
+.plane{position:absolute;z-index:2;right:26px;top:18px;width:230px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.dots{bottom:58px!important;left:auto!important;right:124px}
+.carousel{min-height:470px}
+.cnav{bottom:50px!important}
+.tile.bt{justify-content:flex-end;gap:2px}
+.tile.bt::before{background:linear-gradient(0deg,rgba(6,50,45,.96) 0%,rgba(6,50,45,.6) 55%,rgba(6,50,45,.1) 100%)}
+.tile.bt .script{font-size:24px}
+.bt-h{font-family:Montserrat,Figtree,sans-serif;font-weight:900;font-size:30px;line-height:.95;letter-spacing:-.8px}
+.bt-p{font-size:13.5px;opacity:.9;margin-top:4px}
+.pr.sm{padding-top:12px;margin:0}.pr.sm .num{font-size:40px}.pr.sm .num sup{font-size:18px;vertical-align:16px}.pr.sm .from{font-size:11px}
+@media(max-width:1100px){.big{font-size:48px!important}.pr .num{font-size:48px}}
+@media(max-width:700px){
+  .carousel{min-height:600px}
+  .slide.bn .bg{width:100%;height:58%}
+  .slide.bn::before{background:linear-gradient(0deg,#06322d 0%,#06322d 46%,rgba(6,50,45,.55) 62%,rgba(6,50,45,0) 80%)}
+  .slide.bn .txt{max-width:none;justify-content:flex-end;padding:20px 22px 74px}
+  .dots{left:22px!important;right:auto!important;bottom:50px!important}
+  .big{font-size:40px!important}.script{font-size:28px}.sub{font-size:22px}
+  .pr .num{font-size:44px}
+  .plane{width:140px;right:10px;top:10px}
+}
 </style>
 </head>
 <body>
@@ -371,56 +411,65 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
   <!-- HERO -->
   <div class="hero hgrid">
     <div class="carousel" id="car" aria-roledescription="carrusel">
-      <div class="slide s1 on">
+      <div class="slide bn on">
+        <img class="bg" src="img/tati-tienda.jpg" alt="Tatiana en la tienda de Gallo Multiservices" style="object-position:center 18%">
+        <svg class="plane" viewBox="0 0 260 110" aria-hidden="true"><path d="M8 96 C60 70 90 92 140 64" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/><circle cx="8" cy="96" r="5" fill="#fff"/><g transform="translate(150 18) rotate(-14)"><path d="M0 30 L12 2 L28 2 L26 30 Z" fill="#f36a10"/><path d="M6 30 C6 22 30 18 90 18 C104 18 112 24 112 30 C112 36 104 40 90 40 L18 40 C10 40 6 36 6 30Z" fill="#fff"/><path d="M98 22 C104 23 108 26 109 29 L98 29Z" fill="#0b3b5c"/><path d="M40 36 L70 36 L50 62 L38 62Z" fill="#e6edf2"/><path d="M44 24 L66 24 L54 8 L46 8Z" fill="#e6edf2"/><g fill="#0b3b5c"><circle cx="26" cy="27" r="1.8"/><circle cx="33" cy="27" r="1.8"/><circle cx="40" cy="27" r="1.8"/><circle cx="47" cy="27" r="1.8"/><circle cx="54" cy="27" r="1.8"/><circle cx="61" cy="27" r="1.8"/><circle cx="68" cy="27" r="1.8"/><circle cx="75" cy="27" r="1.8"/><circle cx="82" cy="27" r="1.8"/><circle cx="89" cy="27" r="1.8"/></g><path d="M14 34 L104 34" stroke="#f36a10" stroke-width="2.4"/></g></svg>
         <div class="txt">
-          <span class="kicker">📍 Calle 8, Miami</span>
-          <h1>Todos los servicios a Cuba <em>en un mismo lugar</em></h1>
-          <p>Paquetería, mercadito, boletos, trámites, hoteles y autos. Te atiende Tatiana en persona y por WhatsApp.</p>
-          <div class="row"><a class="btn or" href="#cotizar">Cotizar mi envío</a><a class="btn white" href="mercadito.html">Ir a El Mercadito</a></div>
+          <span class="script">Desde la Calle 8</span>
+          <h1 class="big">TODO PARA CUBA</h1>
+          <span class="sub">en un mismo lugar</span>
+          <p>Envíos, mercadito, pasajes y trámites con una sola persona que te resuelve: Tatiana.</p>
+          <div class="pr"><span class="from">DESDE</span><span class="num"><sup>$</sup>1.69</span><span class="unit">la libra<br>marítimo</span></div>
+          <a class="cta" href="#cotizar">Cotizar mi envío <span>→</span></a>
         </div>
-        <div class="ph"><img src="img/tati-tienda.jpg" alt="Tatiana en la tienda de Gallo Multiservices" style="object-position:center 18%"></div>
+        <div class="wave"></div>
       </div>
-      <div class="slide s2">
+      <div class="slide bn">
+        <img class="bg" src="img/tati-mercadito.jpg" alt="Tatiana en El Mercadito de Gallo" style="object-position:center 30%">
         <div class="txt">
-          <span class="kicker">⚡ Mercadito exprés</span>
-          <h2>Tu mercadito en Cuba en 24 a 48 horas</h2>
-          <p>Elige combos de comida, aseo y artículos para los apagones. Nosotros compramos, empacamos y entregamos a domicilio.</p>
-          <span class="price-pill"><small>Combos desde</small><b>$49.99</b></span>
-          <div class="row"><a class="btn ink" href="mercadito.html">Ver combos</a></div>
+          <span class="script">Mercadito exprés</span>
+          <h2 class="big">LA COMIDA LLEGA</h2>
+          <span class="sub">en 24 a 48 horas</span>
+          <p>Tú eliges desde Miami. Nosotros compramos, empacamos y lo dejamos en la puerta de tu familia.</p>
+          <div class="pr"><span class="from">COMBOS DESDE</span><span class="num"><sup>$</sup>49<small>.99</small></span></div>
+          <a class="cta" href="mercadito.html">Ver combos <span>→</span></a>
         </div>
-        <div class="ph"><img src="img/tati-mercadito.jpg" alt="Tatiana en El Mercadito de Gallo" style="object-position:center 30%"></div>
+        <div class="wave"></div>
       </div>
-      <div class="slide s3">
+      <div class="slide bn">
+        <img class="bg" src="img/tati-oficina.jpg" alt="Tatiana en la oficina de Gallo Multiservices" style="object-position:center 25%">
+        <svg class="plane" viewBox="0 0 260 110" aria-hidden="true"><path d="M8 96 C60 70 90 92 140 64" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/><circle cx="8" cy="96" r="5" fill="#fff"/><g transform="translate(150 18) rotate(-14)"><path d="M0 30 L12 2 L28 2 L26 30 Z" fill="#f36a10"/><path d="M6 30 C6 22 30 18 90 18 C104 18 112 24 112 30 C112 36 104 40 90 40 L18 40 C10 40 6 36 6 30Z" fill="#fff"/><path d="M98 22 C104 23 108 26 109 29 L98 29Z" fill="#0b3b5c"/><path d="M40 36 L70 36 L50 62 L38 62Z" fill="#e6edf2"/><path d="M44 24 L66 24 L54 8 L46 8Z" fill="#e6edf2"/><g fill="#0b3b5c"><circle cx="26" cy="27" r="1.8"/><circle cx="33" cy="27" r="1.8"/><circle cx="40" cy="27" r="1.8"/><circle cx="47" cy="27" r="1.8"/><circle cx="54" cy="27" r="1.8"/><circle cx="61" cy="27" r="1.8"/><circle cx="68" cy="27" r="1.8"/><circle cx="75" cy="27" r="1.8"/><circle cx="82" cy="27" r="1.8"/><circle cx="89" cy="27" r="1.8"/></g><path d="M14 34 L104 34" stroke="#f36a10" stroke-width="2.4"/></g></svg>
         <div class="txt">
-          <span class="kicker">✈️ Diciembre</span>
-          <h2>Pasa el 24 con tu familia en Cuba</h2>
-          <p>Todavía quedan vuelos de Miami a varias provincias. Te buscamos la mejor fecha y precio.</p>
-          <div class="row"><a class="btn or" href="#cotizar" data-tab="1">Cotizar boleto</a><a class="btn white" href="https://wa.me/17868194125?text=Hola%2C%20quiero%20un%20boleto%20a%20Cuba%20para%20diciembre" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+          <span class="script">Este diciembre</span>
+          <h2 class="big">EL 24 EN CUBA</h2>
+          <span class="sub">con los tuyos</span>
+          <p>Vuelos de Miami a La Habana y a provincias. Asegura tu fecha hoy y viaja tranquilo.</p>
+          <a class="cta" href="#cotizar" data-tab="1">Cotizar mi boleto <span>→</span></a>
         </div>
-        <div class="ph"><img src="img/tati-oficina.jpg" alt="Tatiana en la oficina de Gallo Multiservices" style="object-position:center 25%"></div>
+        <div class="wave"></div>
       </div>
       <button class="cnav l" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button class="cnav r" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       <div class="dots"></div>
     </div>
     <div class="side">
-      <a class="tile" href="#envios"><img src="img/oficina-logo.jpg" alt="" style="object-position:center 30%"><span class="tag">Desde $1.69/lb</span><h3>Envía tu caja a toda Cuba</h3><span class="go">Calcular precio</span></a>
-      <a class="tile" href="#cotizar" data-tab="2"><img src="img/oficina.jpg" alt="" style="object-position:center 35%"><span class="tag">Te guiamos</span><h3>Pasaporte y trámites migratorios</h3><span class="go">Consultar ahora</span></a>
+      <a class="tile bt" href="#envios"><img src="img/oficina-logo.jpg" alt="" style="object-position:center 30%"><span class="script">Envía a toda Cuba</span><b class="bt-h">CAJAS</b><span class="pr sm"><span class="from">DESDE</span><span class="num"><sup>$</sup>49</span></span><span class="cta sm">Calcular precio <span>→</span></span></a>
+      <a class="tile bt" href="#cotizar" data-tab="2"><img src="img/oficina.jpg" alt="" style="object-position:center 35%"><span class="script">Sin vueltas</span><b class="bt-h">PASAPORTE CUBANO</b><span class="bt-p">Prórrogas, menores y pasaporte americano.</span><span class="cta sm">Consultar ahora <span>→</span></span></a>
     </div>
   </div>
 
   <div class="trust">
-    <div><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><span><b>Entrega a domicilio</b><small>Exprés en 24 a 48 horas</small></span></div>
-    <div><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><span><b>Precios a la vista</b><small>Sin sorpresas al llegar</small></span></div>
+    <div><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><span><b>Llega a la puerta</b><small>Exprés en 24 a 48 horas</small></span></div>
+    <div><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><span><b>Precio claro desde el inicio</b><small>Tu familia no paga nada al recibir</small></span></div>
     <div><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Oficina en Miami</b><small>7220 SW 8th St</small></span></div>
-    <div><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i><span><b>Te atendemos en español</b><small>WhatsApp y en persona</small></span></div>
+    <div><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i><span><b>Te contestamos rápido</b><small>Por WhatsApp y en persona</small></span></div>
   </div>
 
   <!-- AMAZON-LIKE CARDS -->
   <section id="envios">
     <div class="cards4">
       <div class="qc">
-        <h3>Envía tu caja a Cuba</h3>
+        <h3>Tu caja, en la puerta de tu familia</h3>
         <div class="boxes">
           <a href="#cotizar" data-box="0"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span><b>Caja 12×12</b><small>Aseo, medicinas y regalos</small></span><span class="pr">$49</span></a>
           <a href="#cotizar" data-box="1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span><b>Caja 16×16</b><small>La más pedida para comida</small></span><span class="pr">$69</span></a>
@@ -430,7 +479,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
         <a class="go" href="#cotizar">Calcular mi envío →</a>
       </div>
       <div class="qc">
-        <h3>Haz el mercadito sin salir de casa</h3>
+        <h3>Haz el mercadito desde Miami</h3>
         <div class="grid2">
           <a href="mercadito.html"><img src="img/p1.jpg" alt="">Combos</a>
           <a href="mercadito.html"><img src="img/p5.jpg" alt="">Alimentos</a>
@@ -440,13 +489,13 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
         <a class="go" href="mercadito.html">Ver todo El Mercadito →</a>
       </div>
       <div class="qc">
-        <h3>Viaja a Cuba en diciembre</h3>
+        <h3>Diciembre se pasa en casa</h3>
         <img class="big" src="img/tati-azul.jpg" alt="Tatiana de Gallo Multiservices" style="object-position:center 75%">
-        <p style="margin:0;color:var(--muted);font-size:14px">Vuelos, hoteles y renta de autos. Reserva todo tu viaje en una sola visita.</p>
+        <p style="margin:0;color:var(--muted);font-size:14px">Pasaje, hotel y carro en una sola visita. Tú solo haces la maleta.</p>
         <a class="go" href="#cotizar" data-tab="1">Cotizar mi viaje →</a>
       </div>
       <div class="qc">
-        <h3>Trámites sin complicaciones</h3>
+        <h3>Tus papeles, sin dolores de cabeza</h3>
         <ul class="tlist">
           <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Pasaporte cubano</li>
           <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Permiso para menores</li>
@@ -461,7 +510,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
 
   <!-- SERVICE BUBBLES -->
   <section id="servicios">
-    <div class="sh"><div><h2>Compra por servicio</h2><p>Todo lo que tienes pendiente con Cuba, en una sola oficina.</p></div></div>
+    <div class="sh"><div><h2>¿Qué necesitas resolver hoy?</h2><p>Seis servicios, una oficina y una persona que te conoce por tu nombre.</p></div></div>
     <div class="bubbles">
       <a class="bub" href="#cotizar"><i style="background:linear-gradient(135deg,#f39314,#e06a00)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></i>Paquetería<small>Exprés y marítimo</small></a>
       <a class="bub" href="mercadito.html"><i style="background:linear-gradient(135deg,#a6c832,#5d9a1e)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5l2-8H6"/></svg></i>El Mercadito<small>Combos y más</small></a>
@@ -474,7 +523,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
 
   <!-- RAIL -->
   <section id="ofertas">
-    <div class="sh"><div><h2>Lo más enviado esta semana</h2><p>Productos de El Mercadito. Precios de referencia de la propuesta.</p></div><a class="more" href="mercadito.html">Ver todo →</a></div>
+    <div class="sh"><div><h2>Lo que más están pidiendo para Cuba</h2><p>Lo eliges hoy y tu familia lo recibe en casa. Precios de referencia de la propuesta.</p></div><a class="more" href="mercadito.html">Ver todo →</a></div>
     <div class="rail-wrap">
       <button class="rnav l" data-r="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="rail" id="rail"></div>
@@ -484,7 +533,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
 
   <!-- QUOTE + CALC -->
   <section id="cotizar">
-    <div class="sh"><div><h2>Cotiza en segundos</h2><p>Recibes la respuesta por WhatsApp con el precio exacto.</p></div></div>
+    <div class="sh"><div><h2>Tu precio en 30 segundos</h2><p>Llena dos datos y te respondemos por WhatsApp con el precio exacto. Sin compromiso.</p></div></div>
     <div class="qgrid">
       <div class="panel">
         <div class="tabs" role="tablist">
@@ -552,8 +601,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
       <div class="ph"><img src="img/tati-retrato.jpg" alt="Tatiana, Gallo Multiservices"><div class="sig">Tatiana<small>Gallo Multiservices · Miami</small></div></div>
       <div class="tx">
         <span class="eyebrow">Por qué Gallo</span>
-        <h2>Una cara conocida que te resuelve todo lo de Cuba</h2>
-        <p>En Gallo no hablas con un call center. Tatiana y su equipo te atienden en la Calle 8 y por WhatsApp, te dicen el precio antes de pagar y te avisan cuando tu familia recibe.</p>
+        <h2>Detrás de cada envío hay alguien que da la cara</h2>
+        <p>En Gallo no hablas con una grabadora ni con un call center. Hablas con Tatiana. Te dice el precio antes de pagar, te avisa en cada paso y no descansa hasta que tu familia recibe.</p>
         <ul class="checks">
           <li>Exprés en 24 a 48 horas</li>
           <li>Precios publicados</li>
@@ -569,7 +618,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
 
   <!-- COMPARE -->
   <section>
-    <div class="sh"><div><h2>Gallo frente a una agencia típica</h2><p>Comparado con lo que suelen ofrecer las agencias de envíos a Cuba en Miami.</p></div></div>
+    <div class="sh"><div><h2>¿Por qué tantas familias se cambian a Gallo?</h2><p>Comparado con lo que suelen ofrecer las agencias de envíos a Cuba en Miami.</p></div></div>
     <div class="cmp"><table>
       <thead><tr><th></th><th class="g">Gallo Multiservices</th><th>Agencia típica</th></tr></thead>
       <tbody>
@@ -588,7 +637,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
 
   <!-- REVIEWS -->
   <section>
-    <div class="sh"><div><h2>Lo que dicen los clientes</h2><p>Textos de ejemplo. En la web final se muestran las reseñas reales de Google.</p></div></div>
+    <div class="sh"><div><h2>Familias que ya confían en Gallo</h2><p>Textos de ejemplo. En la web final se muestran las reseñas reales de Google.</p></div></div>
     <div class="revs">
       <div class="rv"><span class="st">★★★★★</span><p>“Mandé la caja el lunes y el miércoles mi mamá ya la tenía en La Habana.”</p><small>Cliente de ejemplo · Hialeah</small></div>
       <div class="rv"><span class="st">★★★★★</span><p>“Tatiana me ayudó con el pasaporte de mi hijo y el pasaje en la misma visita.”</p><small>Cliente de ejemplo · Miami</small></div>
@@ -598,7 +647,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
 
   <!-- FAQ -->
   <section>
-    <div class="sh"><div><h2>Preguntas frecuentes</h2></div></div>
+    <div class="sh"><div><h2>Lo que todos preguntan antes de enviar</h2></div></div>
     <div class="faqg">
       <details><summary>¿Mi familia tiene que pagar algo al recibir?</summary><p>No. Te damos el precio completo en Miami antes de enviar.</p></details>
       <details><summary>¿Qué puedo mandar en la caja?</summary><p>Comida, aseo, medicinas, ropa y equipos pequeños. Te decimos qué está permitido antes de empacar.</p></details>
@@ -614,7 +663,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
     <div class="visit">
       <div class="vph"><img src="img/oficina.jpg" alt="Oficina de Gallo Multiservices en Miami" style="object-position:center 40%"></div>
       <div class="vcard">
-        <h2>Ven a vernos a la Calle 8</h2>
+        <h2>Te esperamos en la Calle 8</h2>
         <a class="ln" href="https://maps.google.com/?q=7220+SW+8th+St+Miami+FL+33144" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Oficina</small>7220 SW 8th St, Miami, FL 33144</span></a>
         <a class="ln" href="tel:+13059950529"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small>Llámanos</small>305-995-0529</span></a>
         <a class="ln" href="https://wa.me/17868194125" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg><span><small>WhatsApp</small>786-819-4125</span></a>
