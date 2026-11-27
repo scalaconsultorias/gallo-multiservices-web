@@ -7,6 +7,7 @@
 <title>El Mercadito de Gallo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Dancing+Script:wght@700&display=swap">
 <style>
 /* Layout: supertienda limpia; barra superior de color de marca con búsqueda en píldora, franja de departamentos, vistas por hash.
    Colores del logo de Gallo: naranja de la cresta, verde lima del cuerpo, turquesa de las patas. */
@@ -322,6 +323,39 @@ footer .legal{border-top:1px solid rgba(255,255,255,.18);padding-block:16px;font
   .panel{padding:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* banners estilo anuncio */
+.mosaic .hero{height:440px;min-height:0}
+.mosaic{grid-template-rows:212px 212px}
+@media(max-width:760px){.mosaic{grid-template-rows:none}}
+.mosaic .tile.ph{min-height:0;height:212px;aspect-ratio:auto;width:auto}
+@media(max-width:760px){.mosaic .hero{height:380px}.mosaic .tile.ph{height:200px;aspect-ratio:auto;width:auto}}
+.slide.ad{position:relative;display:flex;align-items:center;padding:30px 36px 52px;min-height:100%;background:#06322d}
+.slide.ad .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.ad::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,40,52,.95) 0%,rgba(6,40,52,.8) 38%,rgba(6,40,52,.2) 66%,rgba(6,40,52,0) 85%)}
+.slide.ad::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;z-index:2;background:linear-gradient(90deg,#f39314,#a6c832 50%,#11a193);clip-path:ellipse(70% 100% at 50% 100%)}
+.slide.ad .tx{position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;max-width:60%}
+.script{font-family:"Dancing Script",cursive;font-weight:700;color:#f6c344;font-size:30px;line-height:1}
+.big{font-family:Montserrat,sans-serif!important;font-weight:900!important;font-size:clamp(34px,4.6vw,56px)!important;line-height:.95!important;letter-spacing:-1.5px!important;color:#fff;margin:2px 0}
+.slide.ad p{color:#fff;margin:6px 0 4px;max-width:40ch}
+.pr{display:flex;align-items:flex-end;gap:8px;color:#fff;font-family:Montserrat,sans-serif;position:relative;padding-top:14px;margin:2px 0 8px}
+.pr .from{position:absolute;top:0;left:0;font-size:12px;font-weight:800;letter-spacing:3px;color:#f6c344}
+.pr .num{font-size:54px;font-weight:900;letter-spacing:-2px;line-height:.9}
+.pr .num sup{font-size:24px;vertical-align:22px}
+.pr .num small{font-size:24px}
+.pr .unit{font-size:13px;font-weight:700;line-height:1.15;padding-bottom:4px}
+.cta{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;background:linear-gradient(180deg,#ff8a1f,#ea6400);color:#fff;font-weight:800;font-size:15.5px;padding:13px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(234,100,0,.4)}
+.cta.sm{font-size:13.5px;padding:9px 16px;margin-top:8px;position:relative;z-index:2}
+.tile.ph{position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:2px;background:#06322d}
+.tile.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,40,52,.92) 0%,rgba(6,40,52,.55) 50%,rgba(6,40,52,.05) 85%)}
+.tile.ph>*:not(img){position:relative;z-index:2}
+.tile.ph .script{font-size:22px}
+.tile.ph .bh{font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;line-height:.95;letter-spacing:-.5px;margin:0;color:#fff}
+.logo .mark{background:none!important;width:auto!important;height:auto!important;border-radius:0!important}
+.logo .mark img{width:46px!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.flogo .mark{background:none!important;border-radius:0!important}
+@media(max-width:760px){.slide.ad{padding:26px 22px 50px;min-height:360px}.slide.ad .tx{max-width:none}.slide.ad::before{background:linear-gradient(0deg,rgba(6,40,52,.95) 0%,rgba(6,40,52,.8) 50%,rgba(6,40,52,.25) 85%)}.slide.ad{align-items:flex-end}}
 </style>
 </head>
 <body>
@@ -479,13 +513,13 @@ function vHome(){
   return `
   <section class="mosaic" aria-label="Promociones">
     <div class="hero">
-      <div class="slide s1"><div><span class="eyebrow" style="color:#ffc069">El Mercadito de Gallo</span><h1>De nuestro mercadito en Miami a la puerta de tu familia en Cuba</h1><p>Tú eliges y pagas aquí. Nosotros preparamos la caja y la entregamos a domicilio.</p><div class="chips" style="margin-bottom:18px"><span class="chip">Exprés 24 a 48 h</span><span class="chip">La Habana · Matanzas · Mayabeque · Artemisa</span></div><a class="btn naranja" href="#cat-combos">Comprar combos</a></div><div class="art"><img src="${LOGO}" alt=""></div></div>
-      <div class="slide s2" hidden><div><span class="eyebrow">Especial de sábados</span><h1>Envío marítimo a $1.69 la libra</h1><p>Manda tus productos duraderos todos los sábados. Cajas de 12, 16 o 18 pulgadas desde $49.</p><a class="btn verde" href="#paqueteria">Enviar una caja</a></div><div class="art" style="color:#0e2219">${icon("combos",190,2.4)}</div></div>
-      <div class="slide s3" hidden><div><span class="eyebrow" style="color:#c9fff6">¿Vas para Cuba en diciembre?</span><h1>Pasa el 24 con tu familia</h1><p>Boletos a diferentes provincias, hoteles, renta de autos y todos tus trámites migratorios.</p><a class="btn light" href="#servicios">Cotizar mi viaje</a></div><div class="art">${icon("avion",190,2.4)}</div></div>
+      <div class="slide ad s1"><img class="bg" src="img/p1.jpg" alt="" style="object-position:70% 50%"><div class="tx"><span class="script">Mercadito exprés</span><h1 class="big">TU MERCADITO<br>EN CUBA</h1><div class="pr"><span class="from">COMBOS DESDE</span><span class="num"><sup>$</sup>49<small>.99</small></span><span class="unit">a domicilio<br>en 24 a 48 h</span></div><a class="cta" href="#cat-combos">Comprar combos <span>→</span></a></div></div>
+      <div class="slide ad s2" hidden><img class="bg" src="img/box_van.jpg" alt="" style="object-position:60% 50%"><div class="tx"><span class="script">Todos los sábados</span><h1 class="big">ENVÍOS<br>A CUBA</h1><div class="pr"><span class="from">DESDE</span><span class="num"><sup>$</sup>1.69</span><span class="unit">la libra<br>marítimo</span></div><a class="cta" href="#paqueteria">Enviar una caja <span>→</span></a></div></div>
+      <div class="slide ad s3" hidden><img class="bg" src="img/hab_capitolio2.jpg" alt="" style="object-position:60% 40%"><div class="tx"><span class="script">De Miami a La Habana</span><h1 class="big">VUELOS<br>A CUBA</h1><p>Pasa el 24 con los tuyos. Boletos, hoteles, autos y trámites en un solo lugar.</p><a class="cta" href="#servicios">Cotizar mi viaje <span>→</span></a></div></div>
       <div class="dots"><button class="on" data-dot="0" aria-label="Promoción 1"></button><button data-dot="1" aria-label="Promoción 2"></button><button data-dot="2" aria-label="Promoción 3"></button></div>
     </div>
-    <a class="tile t1" href="#cat-energia"><h3>Todo para los apagones</h3><span class="u">Ver ventiladores y lámparas</span>${icon("energia",96,3)}</a>
-    <a class="tile t2" href="#paqueteria"><h3>Cajas desde $49 con entrega a domicilio</h3><span class="u">Ver tamaños</span>${icon("combos",96,3)}</a>
+    <a class="tile t1 ph" href="#cat-energia"><img src="img/p25.jpg" alt=""><span class="script">Que no te agarre el apagón</span><h3 class="bh">VENTILADORES<br>Y LÁMPARAS</h3><span class="cta sm">Ver todo <span>→</span></span></a>
+    <a class="tile t2 ph" href="#paqueteria"><img src="img/box_entrega.jpg" alt="" style="object-position:center 68%;transform:scaleX(-1)"><span class="script">Hasta la puerta</span><h3 class="bh">CAJAS DESDE $49</h3><span class="cta sm">Ver tamaños <span>→</span></span></a>
   </section>
   <section class="strip">
     ${perk('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',"Entrega a domicilio","Exprés en 24 a 48 horas")}
