@@ -369,6 +369,13 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
   .pr .num{font-size:44px}
   .plane{width:140px;right:10px;top:10px}
 }
+
+.slide.bn.full .bg{width:100%}
+.slide.bn.full::before{background:linear-gradient(90deg,rgba(6,40,52,.94) 0%,rgba(6,40,52,.78) 34%,rgba(6,40,52,.25) 62%,rgba(6,40,52,0) 80%),linear-gradient(0deg,rgba(6,40,52,.55),transparent 40%)}
+.big.xl{font-size:96px!important;letter-spacing:-3px!important}
+.mid{font-family:Montserrat,Figtree,sans-serif;font-weight:800;font-size:46px;letter-spacing:4px;color:#7fe0d2;line-height:1}
+@media(max-width:1100px){.big.xl{font-size:76px!important}.mid{font-size:38px}}
+@media(max-width:700px){.slide.bn.full .bg{height:100%}.slide.bn.full::before{background:linear-gradient(0deg,rgba(6,40,52,.96) 0%,rgba(6,40,52,.85) 45%,rgba(6,40,52,.2) 75%,rgba(6,40,52,0) 100%)}.big.xl{font-size:64px!important}.mid{font-size:32px}}
 </style>
 </head>
 <body>
@@ -411,40 +418,35 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
   <!-- HERO -->
   <div class="hero hgrid">
     <div class="carousel" id="car" aria-roledescription="carrusel">
-      <div class="slide bn on">
-        <img class="bg" src="img/tati-tienda.jpg" alt="Tatiana en la tienda de Gallo Multiservices" style="object-position:center 18%">
+      <div class="slide bn full on">
+        <img class="bg" src="img/hab_capitolio2.jpg" alt="El Capitolio de La Habana con un carro clásico" style="object-position:60% 40%">
         <svg class="plane" viewBox="0 0 260 110" aria-hidden="true"><path d="M8 96 C60 70 90 92 140 64" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/><circle cx="8" cy="96" r="5" fill="#fff"/><g transform="translate(150 18) rotate(-14)"><path d="M0 30 L12 2 L28 2 L26 30 Z" fill="#f36a10"/><path d="M6 30 C6 22 30 18 90 18 C104 18 112 24 112 30 C112 36 104 40 90 40 L18 40 C10 40 6 36 6 30Z" fill="#fff"/><path d="M98 22 C104 23 108 26 109 29 L98 29Z" fill="#0b3b5c"/><path d="M40 36 L70 36 L50 62 L38 62Z" fill="#e6edf2"/><path d="M44 24 L66 24 L54 8 L46 8Z" fill="#e6edf2"/><g fill="#0b3b5c"><circle cx="26" cy="27" r="1.8"/><circle cx="33" cy="27" r="1.8"/><circle cx="40" cy="27" r="1.8"/><circle cx="47" cy="27" r="1.8"/><circle cx="54" cy="27" r="1.8"/><circle cx="61" cy="27" r="1.8"/><circle cx="68" cy="27" r="1.8"/><circle cx="75" cy="27" r="1.8"/><circle cx="82" cy="27" r="1.8"/><circle cx="89" cy="27" r="1.8"/></g><path d="M14 34 L104 34" stroke="#f36a10" stroke-width="2.4"/></g></svg>
         <div class="txt">
-          <span class="script">Desde la Calle 8</span>
-          <h1 class="big">TODO PARA CUBA</h1>
-          <span class="sub">en un mismo lugar</span>
-          <p>Envíos, mercadito, pasajes y trámites con una sola persona que te resuelve: Tatiana.</p>
-          <div class="pr"><span class="from">DESDE</span><span class="num"><sup>$</sup>1.69</span><span class="unit">la libra<br>marítimo</span></div>
+          <span class="script">De Miami a La Habana</span>
+          <h1 class="big xl">VUELOS</h1>
+          <span class="mid">A CUBA</span>
+          <p>Salidas a La Habana y a provincias. Pasa el 24 con los tuyos: asegura tu asiento hoy.</p>
+          <a class="cta" href="#cotizar" data-tab="1">✈ Cotizar mi viaje <span>→</span></a>
+        </div>
+        <div class="wave"></div>
+      </div>
+      <div class="slide bn full">
+        <img class="bg" src="img/hab_malecon.jpg" alt="Carro clásico en el Malecón de La Habana" style="object-position:30% 60%">
+        <div class="txt">
+          <span class="script">De Miami a tu familia</span>
+          <h2 class="big">ENVÍOS<br>A CUBA</h2>
+          <div class="pr"><span class="from">DESDE</span><span class="num"><sup>$</sup>1.69</span><span class="unit">la libra · marítimo<br>Exprés en 24 a 48 h</span></div>
           <a class="cta" href="#cotizar">Cotizar mi envío <span>→</span></a>
         </div>
         <div class="wave"></div>
       </div>
-      <div class="slide bn">
-        <img class="bg" src="img/tati-mercadito.jpg" alt="Tatiana en El Mercadito de Gallo" style="object-position:center 30%">
+      <div class="slide bn full">
+        <img class="bg" src="img/hab_calle.jpg" alt="Calle de La Habana con carros clásicos" style="object-position:50% 70%">
         <div class="txt">
           <span class="script">Mercadito exprés</span>
-          <h2 class="big">LA COMIDA LLEGA</h2>
-          <span class="sub">en 24 a 48 horas</span>
-          <p>Tú eliges desde Miami. Nosotros compramos, empacamos y lo dejamos en la puerta de tu familia.</p>
-          <div class="pr"><span class="from">COMBOS DESDE</span><span class="num"><sup>$</sup>49<small>.99</small></span></div>
+          <h2 class="big">TU MERCADITO<br>EN CUBA</h2>
+          <div class="pr"><span class="from">COMBOS DESDE</span><span class="num"><sup>$</sup>49<small>.99</small></span><span class="unit">a domicilio<br>en 24 a 48 h</span></div>
           <a class="cta" href="mercadito.html">Ver combos <span>→</span></a>
-        </div>
-        <div class="wave"></div>
-      </div>
-      <div class="slide bn">
-        <img class="bg" src="img/tati-oficina.jpg" alt="Tatiana en la oficina de Gallo Multiservices" style="object-position:center 25%">
-        <svg class="plane" viewBox="0 0 260 110" aria-hidden="true"><path d="M8 96 C60 70 90 92 140 64" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/><circle cx="8" cy="96" r="5" fill="#fff"/><g transform="translate(150 18) rotate(-14)"><path d="M0 30 L12 2 L28 2 L26 30 Z" fill="#f36a10"/><path d="M6 30 C6 22 30 18 90 18 C104 18 112 24 112 30 C112 36 104 40 90 40 L18 40 C10 40 6 36 6 30Z" fill="#fff"/><path d="M98 22 C104 23 108 26 109 29 L98 29Z" fill="#0b3b5c"/><path d="M40 36 L70 36 L50 62 L38 62Z" fill="#e6edf2"/><path d="M44 24 L66 24 L54 8 L46 8Z" fill="#e6edf2"/><g fill="#0b3b5c"><circle cx="26" cy="27" r="1.8"/><circle cx="33" cy="27" r="1.8"/><circle cx="40" cy="27" r="1.8"/><circle cx="47" cy="27" r="1.8"/><circle cx="54" cy="27" r="1.8"/><circle cx="61" cy="27" r="1.8"/><circle cx="68" cy="27" r="1.8"/><circle cx="75" cy="27" r="1.8"/><circle cx="82" cy="27" r="1.8"/><circle cx="89" cy="27" r="1.8"/></g><path d="M14 34 L104 34" stroke="#f36a10" stroke-width="2.4"/></g></svg>
-        <div class="txt">
-          <span class="script">Este diciembre</span>
-          <h2 class="big">EL 24 EN CUBA</h2>
-          <span class="sub">con los tuyos</span>
-          <p>Vuelos de Miami a La Habana y a provincias. Asegura tu fecha hoy y viaja tranquilo.</p>
-          <a class="cta" href="#cotizar" data-tab="1">Cotizar mi boleto <span>→</span></a>
         </div>
         <div class="wave"></div>
       </div>
@@ -453,8 +455,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
       <div class="dots"></div>
     </div>
     <div class="side">
-      <a class="tile bt" href="#envios"><img src="img/oficina-logo.jpg" alt="" style="object-position:center 30%"><span class="script">Envía a toda Cuba</span><b class="bt-h">CAJAS</b><span class="pr sm"><span class="from">DESDE</span><span class="num"><sup>$</sup>49</span></span><span class="cta sm">Calcular precio <span>→</span></span></a>
-      <a class="tile bt" href="#cotizar" data-tab="2"><img src="img/oficina.jpg" alt="" style="object-position:center 35%"><span class="script">Sin vueltas</span><b class="bt-h">PASAPORTE CUBANO</b><span class="bt-p">Prórrogas, menores y pasaporte americano.</span><span class="cta sm">Consultar ahora <span>→</span></span></a>
+      <a class="tile bt" href="#envios"><img src="img/hab_carro_azul.jpg" alt="" style="object-position:center 55%"><span class="script">Envía a toda Cuba</span><b class="bt-h">CAJAS</b><span class="pr sm"><span class="from">DESDE</span><span class="num"><sup>$</sup>49</span></span><span class="cta sm">Calcular precio <span>→</span></span></a>
+      <a class="tile bt" href="#cotizar" data-tab="2"><img src="img/hab_capitolio.jpg" alt="" style="object-position:center 45%"><span class="script">Sin vueltas</span><b class="bt-h">PASAPORTE CUBANO</b><span class="bt-p">Prórrogas, menores y pasaporte americano.</span><span class="cta sm">Consultar ahora <span>→</span></span></a>
     </div>
   </div>
 
@@ -683,7 +685,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;paddin
     <div><h4>Ayuda</h4><a href="#cotizar">Cotizar envío</a><a href="#contacto">Contacto</a><a href="https://wa.me/17868194125" target="_blank" rel="noopener">WhatsApp</a></div>
     <div><h4>Síguenos</h4><a href="https://www.instagram.com/gallomultiservicesfl/" target="_blank" rel="noopener">Instagram @gallomultiservicesfl</a><a href="https://www.instagram.com/gallotravelagency/" target="_blank" rel="noopener">Instagram @gallotravelagency</a></div>
   </div>
-  <div class="wrap legal"><span>© 2026 Gallo Multiservices · 7220 SW 8th St, Miami, FL</span><span>No somos abogados ni ofrecemos asesoría legal.</span></div>
+  <div class="wrap legal"><span>© 2026 Gallo Multiservices · 7220 SW 8th St, Miami, FL</span><span>No somos abogados ni ofrecemos asesoría legal. Fotos de La Habana: Unsplash (licencia libre).</span></div>
 </footer>
 
 <a class="wafloat" href="https://wa.me/17868194125" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg><span>Escríbenos</span></a>
